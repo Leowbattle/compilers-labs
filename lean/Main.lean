@@ -46,7 +46,7 @@ def runInterpreter (srcFile : String) (trace : Bool) : IO Unit := do
       IO.eprintln s!"parse error: {e}"
       IO.Process.exit 1
   | .ok code =>
-      let result ← if trace then traceTAM code else runTAM code
+      let result ← if trace then traceTAMIO code else runTAMIO code
       match result with
       | .ok stack =>
           IO.print "Final stack: "

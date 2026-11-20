@@ -1,6 +1,6 @@
 name = "mtcompiler"
 version = "0.1.0"
-defaultTargets = ["mtc"]
+defaultTargets = ["mtc", "Factorial"]
 
 [[lean_lib]]
 name = "mtcompiler"
@@ -11,6 +11,8 @@ roots = [
   "CodeGenerator",
   "TAMParser",
   "TAMVirtualMachine",
+  "Semantics",
+  "Factorial",
 ]
 
 [[lean_exe]]

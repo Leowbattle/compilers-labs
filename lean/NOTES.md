@@ -41,9 +41,14 @@ the user. The agent implemented the requested changes unless marked deferred.
 - **Remove panics and partial functions.** The parser, type checker, and code
   generator are total and return explicit errors instead of using `panic!`.
   `many` and recursive-descent parsers recurse only on strictly shorter input;
-  there is no fuel parameter. The VM loop (`execTAM` / `traceTAM'`) remains
-  `partial` by design. Division by zero is a runtime error, and `Int` stays
-  arbitrary precision.
+  there is no fuel parameter. The VM was split into a pure `step` core and
+  interactive IO wrappers; the executable run loops remain `partial` by design.
+  Division by zero is a runtime error, and `Int` stays arbitrary precision.
+- **Source semantics and factorial.** `Semantics.lean` defines a source-level
+  big-step semantics for expressions, commands, declarations, and programs.
+  `Factorial.lean` defines a recursive factorial MT program and proves its
+  source-level termination and output result. Full codegen/VM refinement for
+  arbitrary programs is still outstanding.
 
 ## User's manual edits
 
